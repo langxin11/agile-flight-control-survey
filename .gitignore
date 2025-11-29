@@ -1,0 +1,22 @@
+# LaTeX intermediate files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.synctex(busy)
+*.dvi
+*.fls
+*.fdb_latexmk
+*.nav
+*.snm
+*.vrb
+
+# Editor temporary files
+*.swp
+*~
+.vscode/

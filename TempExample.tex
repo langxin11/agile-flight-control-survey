@@ -1,0 +1,374 @@
+ % !Tex program = xelatex
+ % 参考了《控制理论与应用》提供的LATEX模板  http://jcta.alljournals.ac.cn/uploadfile/cta_cn/20170419/kzllyy%20template20170419-2.9.zip
+ % BHOSC   BUAAthesis  https://github.com/BHOSC/BUAAthesis/
+ % 航空学报 http://hkxb.buaa.edu.cn/UserFiles/File/plate-2022-07-20(1).doc
+ % 在JBUAA模板上改的
+ %
+ % 编译说明 (Compilation Instructions):
+ % 1. xelatex TempExample
+ % 2. bibtex TempExample
+ % 3. xelatex TempExample
+ % 4. xelatex TempExample
+ 
+ %%%% 五号字对应10.5pt，不知道这样设置对否？
+\documentclass[10.5pt,twocolumn,oneside]{aaas}
+
+
+%%画圆圈数字
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+            
+%取消英文连词符
+% \tolerance=1
+% \emergencystretch=\maxdimen
+% \hyphenpenalty=10000
+% \hbadness=10000
+
+\newcommand\mycolorRed[1]{{\color{red}#1}}
+\newcommand\mycolorYellow[1]{{\color{yellow}#1}}
+\newcommand\mycolorBlue[1]{{\color{blue}#1}}
+% \newcommand*\mycolorRed{\color{red}}
+
+%%%????? 公式中字体的定义尺寸为 10 磅,上标/下标 68%,次下标/上标 42% ?????? 
+\DeclareMathSizes{10.5}{10}{6.8}{4.2}
+%%%% 本示例中带单位的数据采用的是siunitx来生成，好像默认与公式同样大小的字体，所以数字在正文中会小一些
+%%%% 行文中普通数字大小为10.5pt，公式里或者用siunitx生成的数字则会是10pt，多少有点不协调。
+
+%%%设置公式前后距离，差不多近似
+\setlength{\abovedisplayskip}{2.5mm}
+\setlength{\belowdisplayskip}{2.5mm}
+
+
+\usepackage{tabu}
+\usepackage{longtable}
+\usepackage{makecell}
+\renewcommand\cellgape{\Gape[-3pt][-3pt]}
+
+\usepackage{dashrule}       %%%%%  标题页脚注的虚线
+\usepackage{newtxmath}     %%%% 为了数学公式中字体更像times new roman, 但是数字好像也不是times new roman
+
+
+\usepackage{float}
+
+\usepackage{graphicx}
+%\usepackage{float}
+%\usepackage{subfigure}
+\usepackage{graphicx,xcolor,float}
+% \usepackage{unicode-math}
+% \unimathsetup{math-style=TeX}
+% \setmathfont[range=\mathup/{num}]{Times New Roman}
+
+% \setmathfont[range=\mathit/{greek,Greek,latin,Latin}]{Cambria Math}
+% \setmathfont[range=\mathup/{greek,Greek,latin,Latin}]{Cambria Math}
+% \setmathfont[range={"2212,"002B,"003D,"0028,"0029,"005B,
+% "005D,"221A,"2211,"2248,"222B,"007C,"2026,"2202,"00D7,"0302,
+% "2261,"0025,"22C5,"00B1,"2194,"21D4}]{Cambria Math}
+
+
+%参考文献引文右上角
+\makeatletter
+\def\@cite#1#2{\textsuperscript{[{#1\if@tempswa , #2\fi}]}}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%      文章正文
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\geometry{left=2.6cm,right=1.8cm,top=3.87cm,bottom=1.5cm} % 页边距：上、下2.5cm，左3.0cm，右2.0cm.
+
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 标题，基金项目，作者，通信地址定义
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%% Fedora 系统使用下面标题格式（不知道是不是Linux字体设置问题，下面格式结果是宋体加粗）
+\title{
+\vspace{2.39cm} \xiaoerhao\textbf{高机动无人飞行器敏捷飞行控制技术综述} \vspace{0.4cm}
+}
+
+%%%%%%% win7 系统使用下面标题格式（win7 需要增加\simsong， 结果才是宋体加粗，否则是黑体）
+% \title{
+% \vspace{2.39cm} \simsong \xiaoerhao\textbf{中文题名中文题名} \xiaowuhao \mycolorBlue{（中文题名不超过20字，英文题名不超过10个实词）}\vspace{0.4cm}
+% }
+
+\author{
+\sihao 肖大亮 \makebox{$^{\text{1}}$}\\[0.3cm]
+\xiaowuhao 1.北京理工大学 空天科学与技术学院，北京  100086\\ 
+}
+
+\date{}  % 这一行用来去掉默认的日期显示
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 奇数页页眉
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \fancyhead[CO]{{\footnotesize 张某某等: 北航学报\LaTeX 模板(非官方)}}            %请在这里写出第一作者以及论文题目
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  显示title，并设页码为空(按杂志社要求）
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%      中文摘要
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\CKeyword{无人飞行器；敏捷飞行；高机动控制；模型预测控制；强化学习；Sim-to-Real}
+\CLCNo{V211.3； }
+\Dcode{A}
+\PaperNo{1001-6893 （2025） XX-XXXXXX-XX}
+
+\twocolumn[
+  \begin{@twocolumnfalse}
+  \maketitle
+\positiontextbox{2.6cm}{2.7cm}{\ArialFont \xiaowuhao http://hkxb.buaa.edu.cn \quad  hkxb@buaa.edu.cn\\}
+\positiontextbox{2.6cm}{4.2cm}{
+\liuhao 
+\parbox{\textwidth}{%
+ {\CJKfontspec[FakeSlant = 0.2]{SimHei}  引用格式:}{ \CJKfontspec[FakeSlant = 0.2]{STSong} 肖大亮\textsl{[J]}. 航空学报, \textsl{2025, 38(x): 高机动无人飞行器敏捷飞行控制技术综述. Daliang Xiao. Title title title title title title[J]. Acta Aeronautica et Astronautica Sinica, 2025, 38(x): Review on Agile Flight Control Technology for High-Maneuverability UAVs(in Chinese). doi: 10.13201/j.hknk.aas.2025.xxxxxx}}
+}}
+\begin{CAbstractAAAS}
+随着无人机在搜救、侦察及竞技等领域的应用拓展，对飞行器在复杂环境中实现高速、高机动敏捷飞行的需求日益迫切。高机动飞行伴随着剧烈的非线性动力学特性、显著的空气动力学干扰以及对极低延迟的苛刻要求，给传统控制架构带来了巨大挑战。本文旨在综述高机动无人飞行器敏捷飞行控制技术的最新研究进展。首先，分析了高机动飞行时的动力学建模难点，重点讨论了空气动力学阻力与电机响应特性的建模方法；其次，系统梳理了基于模型的传统控制方法，包括微分平坦性控制、非线性模型预测控制（NMPC）等；随后，深入探讨了基于强化学习与模仿学习的智能控制策略，并对比了其与传统方法的优劣；最后，总结了该领域在仿真到现实迁移（Sim-to-Real）、安全性保障等方面面临的挑战，并对未来发展方向进行了展望。
+\end{CAbstractAAAS}
+%%%%%%%%首页角注
+\positiontextbox{2.2cm}{27.2cm}{
+% \noindent\rule[0.6ex]{7.5cm}{1.0pt}\\[3.5ex]%
+% \noindent\rule{7.5cm}{.5pt}\\[3.5ex]%
+\noindent\hdashrule{7.5cm}{0.6pt}{2.5pt 0.8pt}\\[3.5ex]%%设置虚线 和首行不缩进
+ \liuhao \linespread{0.8}\selectfont
+\parbox{\textwidth}{%
+\makebox[\widthof{\makebox{*}收}][r]{收}稿日期: 2025-xx-xx； 录用日期： 2026-xx-xx； 网络出版时间：2025-xx-xx； \\%
+\makebox[\widthof{\makebox{*}收}][r]{网}络出版地址: http://hkxb.buaa.edu.cn/CN/html/2025XXXX.html\\
+\makebox[\widthof{\makebox{*}收}][r]{基}金项目：******\\
+\hei\makebox[\widthof{\makebox{*}收}][r]{\makebox{*}通}信作者：E-mail：****
+}}
+\end{@twocolumnfalse}
+]
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  正文由此开始－－－－－－－－－－－－－－－－－－－－－－－－－
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\wuhao 
+%  分栏开始
+
+%%%%% 下面的命令用于减少首页正文高度，为底部的脚注留出空间。
+%%%%% 如果正文挡住脚注，请增大负值（如 -5cm）；如果留白太多，请减小负值（如 -3cm）。
+\enlargethispage{-2cm}
+
+\section{引言}
+随着多旋翼无人机技术的飞速发展，其应用场景已从最初的航拍、农业植保等准静态或低速任务，逐渐拓展至搜救、侦察及竞技等对机动性要求极高的领域\cite{Hanover2024}。在这些场景中，无人机需要在复杂环境中以接近物理极限的速度和加速度飞行，这种飞行状态被称为“敏捷飞行”（Agile Flight）。为了推动这一领域的发展，Foehn等人开源了Agilicious平台\cite{Foehn2022}，Delmerico等人发布了UZH-FPV竞速数据集\cite{Delmerico2019}，极大地促进了相关算法的研究。
+
+敏捷飞行不仅要求无人机具备强大的动力系统，更对控制算法提出了严峻挑战。Rojas-Perez等人\cite{RojasPerez2021}详细分析了机载处理的硬件限制，Moon等人\cite{Moon2019}总结了早期自主无人机竞速面临的技术挑战。传统的PID控制或线性控制方法在低速悬停状态下表现良好，但在高速机动时，由于空气动力学非线性效应显著、模型不确定性增加以及执行器响应延迟等因素，往往难以维持稳定的控制性能。近年来，随着计算能力的提升和人工智能技术的发展，基于优化的模型预测控制（MPC）和基于数据的强化学习（RL）等先进控制策略逐渐成为研究热点。
+
+本文旨在综述高机动无人飞行器敏捷飞行控制技术的最新研究进展，分析动力学建模难点，梳理主流控制方法，并探讨未来的发展方向。
+\enlargethispage{-2cm}
+\section{高机动飞行建模}
+精准的动力学模型是实现敏捷飞行控制的基础。在高机动飞行中，无人机的气动特性与低速飞行时存在显著差异。Mahony等人\cite{Mahony2012}建立了多旋翼飞行器的基础动力学模型，但在敏捷飞行中往往不够精确。
+
+\subsection{刚体动力学}
+多旋翼无人机通常被建模为六自由度刚体。其状态变量包括位置、速度、姿态（通常用四元数或旋转矩阵表示）和角速度。动力学方程描述了推力和力矩如何改变飞行器的状态。
+\begin{equation}
+\begin{cases}
+\dot{\boldsymbol{p}} = \boldsymbol{v} \\
+m \dot{\boldsymbol{v}} = m \boldsymbol{g} + \boldsymbol{R} \boldsymbol{f}_T + \boldsymbol{f}_{ext} \\
+\dot{\boldsymbol{R}} = \boldsymbol{R} [\boldsymbol{\omega}]_\times \\
+\boldsymbol{J} \dot{\boldsymbol{\omega}} = \boldsymbol{\tau} - \boldsymbol{\omega} \times \boldsymbol{J} \boldsymbol{\omega}
+\end{cases}
+\end{equation}
+其中，$\boldsymbol{p}, \boldsymbol{v} \in \mathbb{R}^3$ 分别为位置和速度，$\boldsymbol{R} \in SO(3)$ 为旋转矩阵，$\boldsymbol{\omega} \in \mathbb{R}^3$ 为机体角速度。$m$ 为质量，$\boldsymbol{J}$ 为转动惯量，$\boldsymbol{f}_T = [0, 0, \sum T_i]^T$ 为总推力，$\boldsymbol{\tau}$ 为控制力矩。
+在敏捷飞行中，科里奥利力（Coriolis force）和陀螺效应（Gyroscopic effect）的影响不可忽略。
+
+\subsection{空气动力学效应}
+在低速飞行时，通常假设阻力与速度成正比或忽略不计。然而，在高速飞行（如速度超过 10 m/s）时，空气动力学阻力显著增加，且不再是简单的线性关系。
+常用的气动阻力模型为：
+\begin{equation}
+\boldsymbol{f}_{drag} = - \boldsymbol{D} \boldsymbol{v} - k_d \|\boldsymbol{v}\| \boldsymbol{v}
+\end{equation}
+其中 $\boldsymbol{D}$ 为线性阻力系数矩阵，$k_d$ 为非线性阻力系数。
+Faessler等人\cite{Faessler2017}研究了考虑旋翼阻力的微分平坦性，指出非线性阻力对高速轨迹跟踪至关重要。Bauersfeld等人\cite{Bauersfeld2021}提出了NeuroBEM混合气动模型，结合了叶素理论和神经网络来提高模型精度。此外，Torrente等人\cite{Torrente2021}利用数据驱动的方法对气动干扰进行补偿，显著提升了MPC的控制性能。
+
+\subsection{执行器动态}
+电机和电子调速器（ESC）的响应并非瞬时的。在毫秒级的敏捷控制中，执行器的响应延迟（通常在几十毫秒量级）会导致相位滞后，进而影响系统的稳定性。Bauersfeld等人\cite{Bauersfeld2022}对多旋翼的航程、续航和最优速度进行了估计，涉及了电池和电机的详细建模。Bansal等人\cite{Bansal2016}则尝试使用神经网络学习四旋翼的动力学特性，以应对复杂的执行器动态。
+
+\section{基于模型的控制方法}
+基于模型的控制方法依赖于精确的物理模型，通过数学推导保证系统的稳定性和性能。
+
+\subsection{微分平坦性控制}
+微分平坦性（Differential Flatness）是多旋翼无人机轨迹规划和控制的重要理论基础。Mellinger等人\cite{Mellinger2011, Mellinger2012}提出了最小Snap轨迹生成方法，利用平坦性将高维非线性规划转化为低维空间规划，成为敏捷飞行的基石。
+对于四旋翼，平坦输出通常选择为位置和偏航角：
+\begin{equation}
+\boldsymbol{\sigma} = [x, y, z, \psi]^T
+\end{equation}
+系统的状态和输入可以完全由平坦输出及其有限阶导数表示：
+\begin{equation}
+[\boldsymbol{p}, \boldsymbol{v}, \boldsymbol{R}, \boldsymbol{\omega}, T, \boldsymbol{\tau}] = \Psi(\boldsymbol{\sigma}, \dot{\boldsymbol{\sigma}}, \ddot{\boldsymbol{\sigma}}, \dddot{\boldsymbol{\sigma}}, \boldsymbol{\sigma}^{(4)})
+\end{equation}
+Mueller等人\cite{Mueller2015}进一步提出了计算高效的运动基元生成方法。Tal等人\cite{Tal2020}结合增量非线性动态逆（INDI）和微分平坦性，实现了对激进轨迹的精确跟踪。
+
+\subsection{模型预测控制 (MPC)}
+模型预测控制（MPC）通过在有限时域内求解最优控制问题来计算控制输入。
+典型的非线性MPC优化问题形式如下：
+\begin{equation}
+\begin{aligned}
+\min_{\boldsymbol{u}_{0:N-1}} \quad & J = \sum_{k=0}^{N-1} \|\boldsymbol{x}_k - \boldsymbol{x}_{ref}\|_Q^2 + \|\boldsymbol{u}_k\|_R^2 + \|\boldsymbol{x}_N - \boldsymbol{x}_{ref}\|_P^2 \\
+\text{s.t.} \quad & \boldsymbol{x}_{k+1} = f(\boldsymbol{x}_k, \boldsymbol{u}_k) \\
+& \boldsymbol{x}_{min} \leq \boldsymbol{x}_k \leq \boldsymbol{x}_{max} \\
+& \boldsymbol{u}_{min} \leq \boldsymbol{u}_k \leq \boldsymbol{u}_{max}
+\end{aligned}
+\end{equation}
+其中 $N$ 为预测时域，$Q, R, P$ 为权重矩阵。
+Nguyen等人\cite{Nguyen2021}对MAV的MPC方法进行了全面综述。Kamel等人\cite{Kamel2017}对比了线性与非线性MPC在轨迹跟踪中的表现。Sun等人\cite{Sun2022}深入比较了NMPC与基于微分平坦性的控制方法。Hanover等人\cite{Hanover2021}提出了自适应NMPC，能够在线估计载荷和参数变化。Lee等人\cite{Lee2011}则从几何控制的角度研究了极限机动控制。
+
+\subsection{轮廓控制 (MPCC)}
+在无人机竞速等任务中，主要目标是沿着预定路径以最快速度飞行，而非在特定时间到达特定点。Romero等人\cite{Romero2022}提出了模型预测轮廓控制（MPCC），通过引入路径参数作为优化变量，实现了时间最优飞行。随后，Romero等人\cite{Romero2022b}进一步实现了时间最优的在线重规划。Foehn等人\cite{Foehn2021}解决了多航点的时间最优规划问题。为了应对感知不确定性，Falanga等人\cite{Falanga2018}和Zhou等人\cite{Zhou2021}提出了感知感知的规划与控制方法。Han等人\cite{Han2021}则发布了Fast-racing开源项目，提供了SE(3)规划的强基准。
+
+\section{基于学习的控制方法}
+基于学习的方法通过利用大量飞行数据，能够克服模型不确定性，实现端到端的控制。
+
+\subsection{模仿学习}
+模仿学习（Imitation Learning）旨在通过学习专家（如人类顶尖飞手或最优控制器）的示范轨迹来获得控制策略。Kaufmann等人\cite{Kaufmann2018}提出了Deep Drone Racing，通过模仿学习在动态环境中实现了敏捷飞行。随后，他们又展示了Deep Drone Acrobatics\cite{Kaufmann2020}，实现了高难度的特技飞行动作。Loquercio等人\cite{Loquercio2021}在野外环境中实现了高速飞行学习。Gandhi等人\cite{Gandhi2017}通过“碰撞学习”来训练无人机的避障能力。Loquercio等人\cite{Loquercio2018}的DroNet则通过模仿汽车驾驶数据来学习飞行策略。
+
+\subsection{强化学习}
+深度强化学习（Deep Reinforcement Learning, DRL）近年来在无人机竞速领域取得了突破性进展。
+强化学习的目标是寻找最优策略 $\pi^*$，使得累积回报期望最大化：
+\begin{equation}
+\pi^* = \arg\max_\pi \mathbb{E}_{\tau \sim \pi} \left[ \sum_{t=0}^T \gamma^t r(\boldsymbol{s}_t, \boldsymbol{a}_t) \right]
+\end{equation}
+其中 $\gamma$ 为折扣因子，$r(\boldsymbol{s}_t, \boldsymbol{a}_t)$ 为奖励函数，通常包含进度奖励、生存奖励和控制惩罚。
+Kaufmann等人\cite{Kaufmann2023}提出的Swift系统，通过在仿真环境中进行大规模并行训练，学习到了超越人类世界冠军的竞速策略，登上了Nature封面。Song等人\cite{Song2023}在Science Robotics上对比了最优控制与强化学习，探讨了自主竞速的极限。此前，Song等人\cite{Song2021}已经展示了基于DRL的自主竞速能力。Foehn等人\cite{Foehn2022b}介绍了AlphaPilot挑战赛中的自主竞速技术。
+
+\subsection{残差学习与混合架构}
+为了结合基于模型方法的稳定性和基于学习方法的适应性，研究者提出了混合架构。Kaufmann等人\cite{Kaufmann2019}探讨了最优控制与学习方法的结合。Fu等人\cite{Fu2023}提出了学习深度感觉运动策略的方法。Dai等人\cite{Dai2021}研究了Lyapunov稳定的神经网络控制。Xing等人\cite{Xing2024}利用对比学习增强了视觉敏捷飞行的场景迁移能力。Romero等人\cite{Romero2024}最近提出了Actor-Critic MPC，进一步融合了RL与MPC的优势。
+
+\section{挑战与未来展望}
+尽管敏捷飞行控制技术取得了显著进展，但仍面临诸多挑战。
+
+首先是 Sim-to-Real（虚实迁移）问题。强化学习算法通常在仿真中训练，而现实世界存在复杂的噪声和未建模动态。Song等人\cite{Song2021b}开发的Flightmare仿真器和Shah等人\cite{Shah2018}的AirSim为高保真仿真提供了有力工具，但如何缩小仿真与现实的差距仍是难点。
+
+其次是感知受限下的控制。在高速飞行中，图像运动模糊、卷帘快门效应以及传感器延迟都会严重影响状态估计的精度。Scaramuzza等人\cite{Scaramuzza2019}综述了空中机器人的视觉惯性里程计（VIO）技术。Gallego等人\cite{Gallego2020}指出了事件相机在高速运动感知中的潜力。Qin等人\cite{Qin2018}提出的VINS-Mono是目前广泛使用的VIO系统。未来的研究需要进一步探索感知与控制的紧耦合（Perception-Action Loop），提高系统在极端环境下的鲁棒性。
+
+\section{结论}
+高机动无人飞行器的敏捷飞行控制是机器人与控制领域的前沿课题。基于模型的方法在理论完备性上具有优势，而基于学习的方法在极限性能上展现出巨大潜力。未来的发展趋势将是两者的深度融合，即构建具备自适应、自学习能力的混合控制架构，以实现更加智能、高效、安全的敏捷飞行。
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  参考文献
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\renewcommand\refname{\hei\wuhao\centerline{参\quad 考\quad 文\quad 献}\global\def\refname{参考文献}}
+\vskip 12pt
+
+\let\OLDthebibliography\thebibliography
+\renewcommand\thebibliography[1]{
+  \OLDthebibliography{#1}
+  \setlength{\parskip}{0pt}
+  \setlength{\itemsep}{0pt plus 0.3ex}
+}
+
+{
+\renewcommand{\baselinestretch}{0.9}
+\liuhao
+\bibliographystyle{unsrt}
+\bibliography{./TempExample}
+}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 作者简历
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% {
+% \xiaowuhao
+% \noindent {\hei 作者简介:}
+% 
+% \noindent {\hei 姓名}~~~ 性别，学历，职称。主要研究方向：xxxxxxxxxx。
+% \vskip 16pt
+% 
+% \noindent {\hei 张某某}~~~ 男，博士研究生。主要研究方向：xxxxxxxxxx。
+% \vskip 16pt
+% 
+% \noindent {\hei 李某某}~~~ 男，博士，教授，博士生导师。主要研究方向：xxxxxxxxxx。
+% }
+
+%%%%%！！！！！需要在合适位置插入\newpage，来平衡最后一页两栏！！！！！
+% \newpage  %%% 用于平衡最后一页两栏高度
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % % 附录
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  英文摘要页
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \clearpage
+% \newpage
+% % \cleardoublepage
+% % \cleardoublepage\null
+% % \newpage\null\thispagestyle{empty}\newpage
+% \pagestyle{fancy}
+% \fancyhf{}
+% \lhead{}
+% \chead{\vspace{0.8cm}\centering{{\CJKfamily{hei}\xiaowuhao 北\ 京\ 航\ 空\ 航\ 天\ 大\ 学\ 学\ 报}\\[-0.5ex]
+% {{\xiaowuhao Journal of Beijing University of Aeronautics and Astronautics}}}}
+% \rhead{}
+% \lfoot{}
+% \cfoot{}
+% \rfoot{}
+% \renewcommand{\headrule}{%
+% \hrule height0.4pt width \headwidth \vskip1.0pt%
+% \hrule height0.4pt width \headwidth \vskip-2pt}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%          英文摘要
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\twocolumn[
+ \begin{@twocolumnfalse}\vspace*{1cm}
+
+\parbox{\textwidth}{
+
+\xiaosihao\ArialFont\textbf{Review on Agile Flight Control Technology for High-Maneuverability UAVs}
+\vspace*{0.3cm}
+
+{\xiaosihao Daliang Xiao\makebox{$^{\text{1, *}}$}}\\[0.3cm]
+\xiaowuhao{
+%%%%%% 注意\textit 和 \textsl还是有区别？ 在哪？ 不知道；反正同样这段代码，win7和Fedora下编译生成pdf结果不一样
+1. {\textit{\ArialFont  School of Aerospace Science and Technology, Beijing Institute of Technology, 100081, China}}
+}
+
+\vspace*{2.0cm}
+
+\xiaowuhao
+{
+\renewcommand{\baselinestretch}{0.8}
+\ArialFont
+\textbf{Abstract:} 
+With the expansion of UAV applications in search and rescue, reconnaissance, and racing, there is an increasing demand for high-speed, high-maneuverability agile flight in complex environments. High-maneuverability flight is accompanied by severe nonlinear dynamics, significant aerodynamic disturbances, and strict requirements for ultra-low latency, posing huge challenges to traditional control architectures. This paper aims to review the latest research progress in agile flight control technology for high-maneuverability UAVs. First, the difficulties in dynamic modeling during high-maneuverability flight are analyzed, with a focus on modeling methods for aerodynamic drag and motor response characteristics. Second, traditional model-based control methods are systematically reviewed, including differential flatness control and nonlinear model predictive control (NMPC). Subsequently, intelligent control strategies based on reinforcement learning and imitation learning are discussed in depth, and their advantages and disadvantages compared with traditional methods are compared. Finally, the challenges faced in this field, such as Sim-to-Real transfer and safety assurance, are summarized, and future development directions are prospected.
+}
+
+%
+\textbf{Keywords:} Unmanned Aerial Vehicle (UAV); Agile Flight; High-Maneuverability Control; Model Predictive Control (MPC); Reinforcement Learning (RL); Sim-to-Real
+}
+%
+%
+%%%%%%！！！！！英文脚注！！！！！
+\positiontextbox{2.2cm}{25.2cm}{
+\noindent\hdashrule{7.5cm}{0.6pt}{2.5pt 0.8pt}\\[3.5ex]%
+ \xiaowuhao \linespread{0.8}\selectfont
+\parbox{\textwidth}{%
+\CalibriFont
+\makebox[\widthof{\makebox{*}R}][r]{R}eceived: 2025-xx-xx; Revised: 2026-xx-xx; Accepted: 2025-xx-xx; \\%
+\makebox[\widthof{\makebox{*}U}][r]{U}RL: http://hkxb.buaa.edu.cn/CN/html/2018XXXX.html\\
+\makebox[\widthof{\makebox{*}F}][r]{F}oundation item: National Natural Science Foundation of China (********); China Postdoctoral Science Foundation(87654321)\\ 
+%%\hspace*{2em}（注:基金项目英文名称查询“基金项目的中英文名称”） \\
+\makebox[\widthof{\makebox{*}C}][r]{\makebox{*}C}orresponding author. ~~ E-mail: *****
+}}
+ \end{@twocolumnfalse}
+]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  英文摘要页 结束
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
